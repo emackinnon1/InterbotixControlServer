@@ -117,9 +117,9 @@ class BeerOpenerStateMachine(AbstractStateMachine[BeerOpenerState]):
     def _create_sequences(self) -> Dict[str, MovementSequence]:
         pickup_opener_sequence = MovementSequence("pickup_opener", [
             Movement(MovementType.GRIPPER_ACTION, {'action': 'release'}, "Release gripper"),
-            Movement(MovementType.GO_HOME, {'moving_time': DEFAULT_MOVING_TIME}, "Go to home pose"),
+            Movement(MovementType.GO_HOME, {'moving_time': 4.0}, "Go to home pose"),
             Movement(MovementType.JOINT_MOVE, {'joint_name': 'waist', 'position': WAIST_PICKUP_POSITION}, "Rotate to pickup position"),
-            Movement(MovementType.CARTESIAN_MOVE, {'z': LOWER_DISTANCE, 'x': REVERSE_DISTANCE}, "Lower and move to opener"),
+            Movement(MovementType.CARTESIAN_MOVE, {'moving_time': DEFAULT_MOVING_TIME, 'z': LOWER_DISTANCE, 'x': REVERSE_DISTANCE}, "Lower and move to opener"),
             Movement(MovementType.WAIT, {'duration': 2.0}, "Wait for stabilization"),
             Movement(MovementType.CARTESIAN_MOVE, {'x': REVERSE_DISTANCE}, "Align with opener"),
             Movement(MovementType.WAIT, {'duration': 2.0}, "Wait for alignment"),
